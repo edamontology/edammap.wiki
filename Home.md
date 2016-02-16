@@ -1,5 +1,3 @@
-Tool for mapping text (terms, phrases, free text) to the EDAM ontology
-
 # Background
 [EDAM](http://bioportal.bioontology.org/ontologies/EDAM?p=classes) includes 4 branches of different concepts (OWL classes): topic, operation, data & format.  A concept is assigned to a branch by its URI (id), thus:
 
