@@ -256,12 +256,13 @@ mapping
       Array of strings representing URLs of documentations (as specified in query, ``null`` if not specified)
     _`publicationIds`
       Array of objects representing IDs of journal articles (as specified in query, ``null`` if not specified)
-        pmid
-          PMID of article
-        pmcid
-          PMCID of article
-        doi
-          DOI of article
+
+      pmid
+        PMID of article
+      pmcid
+        PMCID of article
+      doi
+        DOI of article
     annotations
       Array of EDAM URI strings representing existing annotations from EDAM (as specified in query, ``null`` if not specified)
   _`results`
