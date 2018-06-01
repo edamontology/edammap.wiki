@@ -88,7 +88,6 @@ matches                     ``3``                       ``0``  Number of best ma
 obsolete                    ``false``                          Include obsolete concepts
 doneAnnotations             ``true``                           Suggest concepts already used for annotating query. Parents and children of these concepts are not suggested in any case (unless inferiorParentsChildren_ is set to ``true``).
 _`inferiorParentsChildren`  ``false``                          Include parents and children of a better matched concept in suggestion results
-topLevel                    ``false``                          Include top level concepts ("topic", "operation", "data", "format") in suggestion results
 ==========================  ==========================  =====  ===========
 
 Mapping algorithm
