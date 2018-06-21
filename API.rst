@@ -379,6 +379,10 @@ mapping
         Time when current webpage content was last set as UNIX time (in milliseconds)
       contentTimeHuman
         Time when current webpage content was last set as ISO 8601 combined date and time
+      license
+        Software license of the tool the webpage is about (empty if not found or not applicable)
+      language
+        Programming language of the tool the webpage is about (empty if not found or not applicable)
       titleLength
         Number of characters in webpage title
       contentLength
@@ -419,7 +423,18 @@ mapping
       citationsTimestampHuman
         Time when citationsCount_ was last updated as ISO 8601 combined date and time; before 1970-01-01T00:00:00.000Z, if citationsCount_ has not yet been updated
       correspAuthor
-        Corresponding author(s), with contact information (if found)
+        Array of objects representing corresponding authors of the article
+
+        name
+          Name of the corresponding author
+        orcid
+          ORCID iD of the corresponding author
+        email
+          E-mail of the corresponding author
+        phone
+          Telephone number of the correponding author
+        uri
+          Web page of the corresponding author
       visitedSites
         Array of objects representing sites visited for getting content (outside of standard Europe PMC, PubMed and oaDOI resources and also excluding PDFs)
 
