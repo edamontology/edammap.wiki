@@ -72,7 +72,7 @@ keywordsMinSize             ``2``      ``0``  Minimum size of a valid publicatio
 minedTermsMinSize           ``1``      ``0``  Minimum size of a valid publication EFO/GO terms list
 abstractMinLength           ``200``    ``0``  Minimum length of a valid publication abstract
 fulltextMinLength           ``2000``   ``0``  Minimum length of a valid publication full text
-_`webpageMinLength`         ``100``    ``0``  Minimum length of a valid web page content
+_`webpageMinLength`         ``50``     ``0``  Minimum length of a valid web page content (including title)
 webpageMinLengthJavascript  ``200``    ``0``  If length of web page content is below this, then refetching using JavaScript support will be attempted
 _`timeout`                  ``15000``  ``0``  Connect and read timeout of connections, in milliseconds
 ==========================  =========  =====  ===========
@@ -360,6 +360,7 @@ mapping
   queryFetched
     _`webpages`
       Array of metadata objects corresponding to webpageUrls_ in query_
+      TODO move to PubFetcher doc, same except missing content key and the startUrl of webpages are the URLs given in webpageUrls_ in query_
 
       _`fetchTime`
         Time of last retryCounter_ reset as UNIX time (in milliseconds)
@@ -389,18 +390,19 @@ mapping
         Number of characters in webpage content
       title
         The webpage title (from HTML <head>)
-      broken
-        ``true``, if webpage with given URL could not be fetched; ``false`` otherwise
       empty
         ``true``, if webpage content is empty; ``false`` otherwise
-      final
-        ``true``, if webpage content is long enough (at least webpageMinLength_ characters); ``false`` otherwise
       usable
         ``true``, if webpage can be used for mapping (it is not broken, not empty and is final); ``false`` otherwise
+      final
+        ``true``, if webpage content is long enough (at least webpageMinLength_ characters); ``false`` otherwise
+      broken
+        ``true``, if webpage with given URL could not be fetched; ``false`` otherwise
     docs
       Array of metadata objects corresponding to docUrls_ in query_. Structure of objects same as in webpages_.
     publications
       Array of metadata objects corresponding to publicationIds_ in query_
+      TODO move to PubFetcher doc, same except content of fulltext missing
 
       fetchTime
         Time of last retryCounter_ reset as UNIX time (in milliseconds)
@@ -450,12 +452,12 @@ mapping
           Time when link of site was picked up as ISO 8601 combined date and time
       empty
         ``true``, if all publication parts (except IDs) are empty; ``false`` otherwise
+      usable
+        ``true``, if at least one publication part (apart from IDs) is usable; ``false`` otherwise
       final
         ``true``, if title, abstract and fulltext are final; ``false`` otherwise
       totallyFinal
         ``true``, if all publication parts are final; ``false`` otherwise
-      usable
-        ``true``, if at least one publication part (apart from IDs) is usable; ``false`` otherwise
       _`pmid`
         A publication part (like the following pmcid, doi, title, etc), in this case representing the publication PMID
 
@@ -473,10 +475,10 @@ mapping
           Number of characters in content
         empty
           ``true``, if content is empty (size is 0); ``false`` otherwise
-        final
-          ``true``, if publication part content is from reliable source and is long enough, in other words, there is no need to try fetching of publication content from another source; ``false`` otherwise
         usable
           ``true``, if publication part content is long enough (threshold can be influenced be Fetching_ parameters), in other words, publication part content can be used for mapping; ``false`` otherwise
+        final
+          ``true``, if publication part content is from reliable source and is long enough, in other words, there is no need to try fetching of publication content from another source; ``false`` otherwise
       pmcid
         Publication part representing publication PMCID. Structure same as in pmid_.
       doi
