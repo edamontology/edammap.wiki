@@ -60,22 +60,7 @@ minLength  ``1``         ``0``  When all pre-processing steps are done, tokens w
 Fetching
 --------
 
-==========================  =========  =====  ===========
-Parameter                   Default    Min    Description
-==========================  =========  =====  ===========
-emptyCooldown               ``720``    ``0``  If that many minutes have passed since last fetching attempt of an empty database entry, then fetching can be attempted again, resetting the retry limit
-nonFinalCooldown            ``10080``  ``0``  If that many minutes have passed since last fetching attempt of a non-final database entry, then fetching can be attempted again, resetting the retry limit
-fetchExceptionCooldown      ``1440``   ``0``  If that many minutes have passed since last fetching attempt of a database entry with fetching error, then fetching can be attempted again, resetting the retry limit
-_`retryLimit`               ``3``             How many times can fetching of a still non-final database entry be retried after initial attempt. Setting to ``0`` will disable retrying, setting to a negative value will disable limit.
-titleMinLength              ``4``      ``0``  Minimum length of a valid publication title
-keywordsMinSize             ``2``      ``0``  Minimum size of a valid publication keywords/MeSH list
-minedTermsMinSize           ``1``      ``0``  Minimum size of a valid publication EFO/GO terms list
-abstractMinLength           ``200``    ``0``  Minimum length of a valid publication abstract
-fulltextMinLength           ``2000``   ``0``  Minimum length of a valid publication full text
-_`webpageMinLength`         ``50``     ``0``  Minimum length of a valid web page content (including title)
-webpageMinLengthJavascript  ``200``    ``0``  If length of web page content is below this, then refetching using JavaScript support will be attempted
-_`timeout`                  ``15000``  ``0``  Connect and read timeout of connections, in milliseconds
-==========================  =========  =====  ===========
+The fetching parameters are implemented in `PubFetcher <https://github.com/edamontology/pubfetcher>`_ and thus are described in its documentation: `Fetching <https://github.com/edamontology/pubfetcher/wiki/cli#fetching>`_.
 
 Mapping
 -------
@@ -359,171 +344,13 @@ The type_ ``"full"`` includes everything from core_, plus the following:
 mapping
   queryFetched
     _`webpages`
-      Array of metadata objects corresponding to webpageUrls_ in query_
-      TODO move to PubFetcher doc, same except missing content key and the startUrl of webpages are the URLs given in webpageUrls_ in query_
-
-      _`fetchTime`
-        Time of last retryCounter_ reset as UNIX time (in milliseconds)
-      fetchTimeHuman
-        Time of last retryCounter_ reset as ISO 8601 combined date and time
-      _`retryCounter`
-        A refetch can occur if the value of retryCounter_ is less than retryLimit_ (or if any of the cooldown times in Fetching_ parameters has passed since fetchTime_, in which case retryCounter_ is also reset)
-      startUrl
-        URL given in webpageUrls_ in query_
-      finalUrl
-        Final URL after potential redirections
-      contentType
-        HTTP Content-Type header
-      statusCode
-        HTTP status code
-      contentTime
-        Time when current webpage content was last set as UNIX time (in milliseconds)
-      contentTimeHuman
-        Time when current webpage content was last set as ISO 8601 combined date and time
-      license
-        Software license of the tool the webpage is about (empty if not found or not applicable)
-      language
-        Programming language of the tool the webpage is about (empty if not found or not applicable)
-      titleLength
-        Number of characters in webpage title
-      contentLength
-        Number of characters in webpage content
-      title
-        The webpage title (from HTML <head>)
-      empty
-        ``true``, if webpage content is empty; ``false`` otherwise
-      usable
-        ``true``, if webpage can be used for mapping (it is not broken, not empty and is final); ``false`` otherwise
-      final
-        ``true``, if webpage content is long enough (at least webpageMinLength_ characters); ``false`` otherwise
-      broken
-        ``true``, if webpage with given URL could not be fetched; ``false`` otherwise
+      Array of metadata objects corresponding to webpageUrls_ in query_. Webpages are implemented in `PubFetcher <https://github.com/edamontology/pubfetcher>`_ and thus are described in its documentation: `Content of webpages <https://github.com/edamontology/pubfetcher/wiki/output#content-of-webpages>`_.
+      TODO same except missing content key and the startUrl of webpages are the URLs given in webpageUrls_ in query_
     docs
       Array of metadata objects corresponding to docUrls_ in query_. Structure of objects same as in webpages_.
     publications
-      Array of metadata objects corresponding to publicationIds_ in query_
-      TODO move to PubFetcher doc, same except content of fulltext missing
-
-      fetchTime
-        Time of last retryCounter_ reset as UNIX time (in milliseconds)
-      fetchTimeHuman
-        Time of last retryCounter_ reset as ISO 8601 combined date and time
-      retryCounter
-        A refetch can occur if the value of retryCounter_ is less than retryLimit_ (or if any of the cooldown times in Fetching_ parameters has passed since fetchTime_, in which case retryCounter_ is also reset)
-      oa
-        ``true`` if article is Open Access; ``false`` otherwise
-      journalTitle
-        Title of journal the article was published in
-      pubDate
-        Publication date of article as UNIX time (in milliseconds); negative, if unknown
-      pubDateHuman
-        Publication date of article as ISO 8601 date; before 1970-01-01, if unknown
-      _`citationsCount`
-        Number of times article has been cited (according to Europe PMC); negative, if unknown
-      citationsTimestamp
-        Time when citationsCount_ was last updated as UNIX time (in milliseconds); negative, if citationsCount_ has not yet been updated
-      citationsTimestampHuman
-        Time when citationsCount_ was last updated as ISO 8601 combined date and time; before 1970-01-01T00:00:00.000Z, if citationsCount_ has not yet been updated
-      correspAuthor
-        Array of objects representing corresponding authors of the article
-
-        name
-          Name of the corresponding author
-        orcid
-          ORCID iD of the corresponding author
-        email
-          E-mail of the corresponding author
-        phone
-          Telephone number of the correponding author
-        uri
-          Web page of the corresponding author
-      visitedSites
-        Array of objects representing sites visited for getting content (outside of standard Europe PMC, PubMed and oaDOI resources and also excluding PDFs)
-
-        url
-          URL of visited site
-        type
-          Name of the type of the site (as source)
-        from
-          URL where link of site was picked up
-        timestamp
-          Time when link of site was picked up as UNIX time (in milliseconds)
-        timestampHuman
-          Time when link of site was picked up as ISO 8601 combined date and time
-      empty
-        ``true``, if all publication parts (except IDs) are empty; ``false`` otherwise
-      usable
-        ``true``, if at least one publication part (apart from IDs) is usable; ``false`` otherwise
-      final
-        ``true``, if title, abstract and fulltext are final; ``false`` otherwise
-      totallyFinal
-        ``true``, if all publication parts are final; ``false`` otherwise
-      _`pmid`
-        A publication part (like the following pmcid, doi, title, etc), in this case representing the publication PMID
-
-        _`content`
-          Content of publication part (in this case, publication PMID as string)
-        type
-          Name of the type of the publication part content source
-        url
-          URL of publication part content source
-        timestamp
-          Time when publication part content was set as UNIX time (in milliseconds)
-        timestampHuman
-          Time when publication part content was set as ISO 8601 combined date and time
-        _`size`
-          Number of characters in content
-        empty
-          ``true``, if content is empty (size is 0); ``false`` otherwise
-        usable
-          ``true``, if publication part content is long enough (threshold can be influenced be Fetching_ parameters), in other words, publication part content can be used for mapping; ``false`` otherwise
-        final
-          ``true``, if publication part content is from reliable source and is long enough, in other words, there is no need to try fetching of publication content from another source; ``false`` otherwise
-      pmcid
-        Publication part representing publication PMCID. Structure same as in pmid_.
-      doi
-        Publication part representing publication DOI. Structure same as in pmid_.
-      title
-        Publication part representing publication title. Structure same as in pmid_.
-      keywords
-        Publication part representing publication keywords. Structure same as in pmid_, except content_ is replaced with "list" and size_ is number of elements in "list".
-
-        list
-          Array of string representing publication keywords
-      mesh
-        Publication part representing publication MeSH terms. Structure same as in pmid_, except content_ is replaced with "list" and size_ is number of elements in "list".
-
-        list
-          Array of objects representing publication MeSH terms
-
-          term
-            Term name
-          majorTopic
-            ``true``, if term is major topic of the article
-          uniqueId
-            MeSH Unique Identifier
-      _`efo`
-        Publication part representing publication EFO terms. Structure same as in pmid_, except content_ is replaced with "list" and size_ is number of elements in "list".
-
-        list
-          Array of objects representing publication EFO terms
-
-          term
-            Term name
-          count
-            Number of times term was mined from fulltext by Europe PMC
-          altNames
-            Array of strings representing alternative names for term
-          dbName
-            Database name (e.g., ``"efo"``, ``"GO"``)
-          dbIds
-            Array of strings representing term IDs in database
-      go
-        Publication part representing publication GO terms. Structure same as in efo_.
-      abstract
-        Publication part representing publication abstract. Structure same as in pmid_.
-      fulltext
-        Publication part representing publication fulltext. Structure same as in pmid_, except content_ is missing.
+      Array of metadata objects corresponding to publicationIds_ in query_. Publications are implemented in `PubFetcher <https://github.com/edamontology/pubfetcher>`_ and thus are described in its documentation: `Content of publications <https://github.com/edamontology/pubfetcher/wiki/output#content-of-publications>`_.
+      TODO same except content of fulltext missing
   results
     topic/operation/data/format
       Array of objects defined in topic_
