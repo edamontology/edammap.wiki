@@ -313,13 +313,31 @@ args
   Parameters_
 
   mainArgs
-    Main_ parameters
+    Main parameters
+
+    edam
+      Filename of the used EDAM ontology (contains the version)
+    txt
+      ``true``, if output of plain text results was requested; ``false`` otherwise
+    html
+      ``true``, if output of HTML results was requested; ``false`` otherwise
+    json
+      Always ``true``
   processorArgs
     Processing parameters
+
+    fetching
+      Always ``true``
+    db
+      Name of the used `database <https://github.com/edamontology/pubfetcher/wiki/output#database>`_ file
+    idf
+      Name of the used IDF file
+    idfStemmed
+      Name of the used stemmed IDF file
   preProcessorArgs
     Preprocessing_ parameters
   fetcherArgs
-    Fetching_ parameters
+    Fetching_ parameters (implemented in PubFetcher_)
   mapperArgs
     Mapping_ parameters
 
@@ -344,13 +362,11 @@ The type_ ``"full"`` includes everything from core_, plus the following:
 mapping
   queryFetched
     _`webpages`
-      Array of metadata objects corresponding to webpageUrls_ in query_. Webpages are implemented in `PubFetcher <https://github.com/edamontology/pubfetcher>`_ and thus are described in its documentation: `Content of webpages <https://github.com/edamontology/pubfetcher/wiki/output#content-of-webpages>`_.
-      TODO same except missing content key and the startUrl of webpages are the URLs given in webpageUrls_ in query_
+      Array of metadata objects corresponding to webpageUrls_ in query_. Webpages are implemented in `PubFetcher <https://github.com/edamontology/pubfetcher>`_ and thus are described in its documentation: `Content of webpages <https://github.com/edamontology/pubfetcher/wiki/output#content-of-webpages>`_. The structure of webpages here will be the same as described in PubFetcher, except for `content <https://github.com/edamontology/pubfetcher/wiki/output#webpage-content>`_ which will be missing. The values of `startUrl <https://github.com/edamontology/pubfetcher/wiki/output#starturl>`_ of webpages will be the URLs given in webpageUrls_ in query_.
     docs
       Array of metadata objects corresponding to docUrls_ in query_. Structure of objects same as in webpages_.
     publications
-      Array of metadata objects corresponding to publicationIds_ in query_. Publications are implemented in `PubFetcher <https://github.com/edamontology/pubfetcher>`_ and thus are described in its documentation: `Content of publications <https://github.com/edamontology/pubfetcher/wiki/output#content-of-publications>`_.
-      TODO same except content of fulltext missing
+      Array of metadata objects corresponding to publicationIds_ in query_. Publications are implemented in `PubFetcher <https://github.com/edamontology/pubfetcher>`_ and thus are described in its documentation: `Content of publications <https://github.com/edamontology/pubfetcher/wiki/output#content-of-publications>`_. The structure of publications here will be the same as described in PubFetcher, except for `fulltext <https://github.com/edamontology/pubfetcher/wiki/output#fulltext>`_ which will be missing.
   results
     topic/operation/data/format
       Array of objects defined in topic_
@@ -567,7 +583,7 @@ publicationIds
 Example
 =======
 
-Try to prefetch the publication with PMID "23479348" and PMCID "PMC3654706", increasing connect and read timeout_ to give the server more time to fetch the whole publication::
+Try to prefetch the publication with PMID "23479348" and PMCID "PMC3654706", increasing connect and read `timeout <https://github.com/edamontology/pubfetcher/wiki/cli#timeout>`_ to give the server more time to fetch the whole publication::
 
   curl -H "Content-Type: application/json" -X POST -d '{"publicationIds":["23479348\tPMC3654706\t"],"timeout":30000}' https://biit.cs.ut.ee/edammap/api/pub
 
