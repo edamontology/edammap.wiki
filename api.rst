@@ -42,7 +42,7 @@ Parameter  Default     Description
 version    ``"1"``     API version. Currently, only one possible value: ``"1"``.
 _`type`    ``"core"``  Detail level of the response. Possible values: ``"core"``, ``"full"``.
 txt        ``false``   Also output results to plain text file. The location of the created file can be read from the response.
-html       ``false``   Also output results to html file. The location of the created file can be read from the response.
+html       ``false``   Also output results to HTML file. The location of the created file can be read from the response.
 =========  ==========  ===========
 
 Preprocessing
@@ -68,8 +68,8 @@ Mapping
 ==========================  ==========================  =====  ===========
 Parameter                   Default                     Min    Description
 ==========================  ==========================  =====  ===========
-branches                    ``["topic", "operation"]``         Branches to include. Possible values (can choose multiple): ``"topic"``, ``"operation"``, ``"data"``, ``"format"``.
-matches                     ``3``                       ``0``  Number of best matches per branch to output
+_`branches`                 ``["topic", "operation"]``         Branches to include. Can choose multiple at once from possible values: ``"topic"``, ``"operation"``, ``"data"``, ``"format"``.
+_`matches`                  ``3``                       ``0``  Number of best matches per branch to output. Output amount can be less than requested if not enough match final scores fulfill `score limits`_ requirement.
 obsolete                    ``false``                          Include obsolete concepts
 doneAnnotations             ``true``                           Suggest concepts already used for annotating query. Parents and children of these concepts are not suggested in any case (unless inferiorParentsChildren_ is set to ``true``).
 _`inferiorParentsChildren`  ``false``                          Include parents and children of a better matched concept in suggestion results
@@ -466,7 +466,7 @@ One way to try the API is to send JSON data using ``curl``. For example, for sen
 
 issue the command ::
 
-  curl -H "Content-Type: application/json" -X POST -d '{"name":"test"}' https://biit.cs.ut.ee/edammap/api
+  $ curl -H "Content-Type: application/json" -X POST -d '{"name":"test"}' https://biit.cs.ut.ee/edammap/api
 
 In the output, no results can be seen::
 
@@ -483,6 +483,8 @@ A more meaningful input might look like this::
 
   {
     "name": "g:Profiler",
+    "keywords": [ "gene set enrichment analysis", "Gene Ontology" ],
+    "description": "A web server for functional enrichment analysis and conversions of gene lists.",
     "webpageUrls": [ "https://biit.cs.ut.ee/gprofiler/" ],
     "docUrls": [ "https://biit.cs.ut.ee/gprofiler/help.cgi" ],
     "publicationIds": [
@@ -508,7 +510,7 @@ A more meaningful input might look like this::
 
 For testing, this input could be saved in a file, e.g. ``input.json``, and then the following command run::
 
-  curl -H "Content-Type: application/json" -X POST -d '@/path/to/input.json' https://biit.cs.ut.ee/edammap/api
+  $ curl -H "Content-Type: application/json" -X POST -d '@/path/to/input.json' https://biit.cs.ut.ee/edammap/api
 
 ***********
 Prefetching
@@ -541,7 +543,7 @@ webpageUrls
   id
     A webpage URL specified in the request
   status
-    The status of that webpage. One of ``"broken"``, ``"empty"``, ``"non-final"``, ``"final"``.
+    The status of that webpage. One of ``"broken"``, ``"empty"``, ``"non-usable"``, ``"non-final"``, ``"final"``.
 
 /api/doc
 ========
@@ -585,7 +587,7 @@ Example
 
 Try to prefetch the publication with PMID "23479348" and PMCID "PMC3654706", increasing connect and read `timeout <https://github.com/edamontology/pubfetcher/wiki/cli#timeout>`_ to give the server more time to fetch the whole publication::
 
-  curl -H "Content-Type: application/json" -X POST -d '{"publicationIds":["23479348\tPMC3654706\t"],"timeout":30000}' https://biit.cs.ut.ee/edammap/api/pub
+  $ curl -H "Content-Type: application/json" -X POST -d '{"publicationIds":["23479348\tPMC3654706\t"],"timeout":30000}' https://biit.cs.ut.ee/edammap/api/pub
 
 Sample output::
 
@@ -647,7 +649,7 @@ Syntax error in JSON
 
 ::
 
-  curl -H "Content-Type: application/json" -X POST -d '{"name"}' https://biit.cs.ut.ee/edammap/api
+  $ curl -H "Content-Type: application/json" -X POST -d '{"name"}' https://biit.cs.ut.ee/edammap/api
 
 ::
 
@@ -663,7 +665,7 @@ Bad parameter value
 
 ::
 
-  curl -H "Content-Type: application/json" -X POST -d '{"name":"test","goodScoreTopic":2}' https://biit.cs.ut.ee/edammap/api
+  $ curl -H "Content-Type: application/json" -X POST -d '{"name":"test","goodScoreTopic":2}' https://biit.cs.ut.ee/edammap/api
 
 ::
 
@@ -679,7 +681,7 @@ Some other illegal requests
 
 ::
 
-  curl -H "Content-Type: application/json" -X POST -d '{"name":"test","annotations":["http://edamontology.org/1775"]}' https://biit.cs.ut.ee/edammap/api
+  $ curl -H "Content-Type: application/json" -X POST -d '{"name":"test","annotations":["http://edamontology.org/1775"]}' https://biit.cs.ut.ee/edammap/api
 
 ::
 
@@ -692,7 +694,7 @@ Some other illegal requests
 
 ::
 
-  curl -H "Content-Type: application/json" -X POST -d '{"name":"test","publicationIds":["23479348\tPMC3654706"]}' https://biit.cs.ut.ee/edammap/api
+  $ curl -H "Content-Type: application/json" -X POST -d '{"name":"test","publicationIds":["23479348\tPMC3654706"]}' https://biit.cs.ut.ee/edammap/api
 
 ::
 
@@ -705,7 +707,7 @@ Some other illegal requests
 
 ::
 
-  curl -H "Content-Type: application/json" -X POST -d '{"name":"test","webpageUrls":["biit.cs.ut.ee/gprofiler"]}' https://biit.cs.ut.ee/edammap/api
+  $ curl -H "Content-Type: application/json" -X POST -d '{"name":"test","webpageUrls":["biit.cs.ut.ee/gprofiler"]}' https://biit.cs.ut.ee/edammap/api
 
 ::
 
