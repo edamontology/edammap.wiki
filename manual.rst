@@ -11,7 +11,7 @@ A tool for mapping various text input to EDAM_ ontology concepts. It is designed
 Background
 **********
 
-Longer (but somewhat outdated) background information can be found in the `thesis <../blob/master/Documentation/Automatic%20mapping%20of%20free%20texts%20to%20bioinformatics%20ontology%20terms.pdf>`_ where EDAMmap was initially developed (and the corresponding `talk <../blob/master/Documentation/Automatic%20mapping%20of%20free%20texts%20to%20bioinformatics%20ontology%20terms%20-%20Talk.pdf>`_).
+Longer (but somewhat outdated) background information can be found in the `thesis <../blob/master/doc/Automatic%20mapping%20of%20free%20texts%20to%20bioinformatics%20ontology%20terms.pdf>`_ where EDAMmap was initially developed (and the corresponding `talk <../blob/master/doc/Automatic%20mapping%20of%20free%20texts%20to%20bioinformatics%20ontology%20terms%20-%20Talk.pdf>`_).
 
 bio.tools
 =========
@@ -97,7 +97,7 @@ Parameters
 
 Mapping can be influenced by various changeable parameters, which on the command line can be specified as ``--parameter value``. Most of these parameters are documented under the `EDAMmap API Parameters <api#parameters>`_.
 
-`Preprocessing <api#preprocessing>`_ parameters influence the tokenisation of the input. `Fetching <api#fetching>`_ parameters influence the fetching of publications, webpages and docs. And `Mapping <cli#mapping>`_ parameters influence the mapping algorithm and outputting of the results (more about the mapping algorithm can be found in section 3.10 of the `thesis <../blob/master/Documentation/Automatic%20mapping%20of%20free%20texts%20to%20bioinformatics%20ontology%20terms.pdf>`_).
+`Preprocessing <api#preprocessing>`_ parameters influence the tokenisation of the input. `Fetching <api#fetching>`_ parameters influence the fetching of publications, webpages and docs. And `Mapping <cli#mapping>`_ parameters influence the mapping algorithm and outputting of the results (more about the mapping algorithm can be found in section 3.10 of the `thesis <../blob/master/doc/Automatic%20mapping%20of%20free%20texts%20to%20bioinformatics%20ontology%20terms.pdf>`_).
 
 In addition, there are some parameters that can't be changed through the API, but can be changed on the command line. These are the `Fetching private <https://github.com/edamontology/pubfetcher/wiki/cli#fetching-private>`_ parameters (from PubFetcher) and the Processing parameters, documented in the table below.
 
