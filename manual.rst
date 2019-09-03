@@ -41,6 +41,9 @@ The query input to EDAMmap can contain publication IDs and web page URLs, but no
 
   $ java -jar edammap-util-<version>.jar -db-init db.db
 
+IDF
+===
+
 For potentially better mapping results, `tf-idf <https://en.wikipedia.org/wiki/Tf%E2%80%93idf>`_ weighting could be applied to raise the importance of more meaningful words. To use tf-idf, a file with normalised IDF scores of words is required. This file should be generated based on a large number of entries that are similar (or from a similar domain) to those later input to EDAMmap. As an example, IDF files generated based on all entries of bio.tools (at some point in time) are provided: `biotools.idf <../blob/master/doc/biotools.idf>`_ (stemming has not been applied to words) and `biotools.stemmed.idf <../blob/master/doc/biotools.stemmed.idf>`_ (stemming has been applied).
 
 If so wished, the IDF files based on bio.tools content can be generated from scratch instead of using the ones provided. This will take several hours.
